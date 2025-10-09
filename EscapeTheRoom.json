@@ -1,7 +1,7 @@
 {
   "firstLayout": "",
   "gdVersion": {
-    "build": 239,
+    "build": 242,
     "major": 5,
     "minor": 5,
     "revision": 0
@@ -202,6 +202,38 @@
         "name": "images\\right.png",
         "smoothed": true,
         "userAdded": false
+      },
+      {
+        "file": "images/safe.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "images\\safe.png",
+        "smoothed": true,
+        "userAdded": false
+      },
+      {
+        "file": "images/book.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "images\\book.png",
+        "smoothed": true,
+        "userAdded": false
+      },
+      {
+        "file": "images/closet_open.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "images\\closet_open.png",
+        "smoothed": true,
+        "userAdded": false
+      },
+      {
+        "file": "images/key.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "images\\key.png",
+        "smoothed": true,
+        "userAdded": false
       }
     ],
     "resourceFolders": []
@@ -310,6 +342,35 @@
                 {
                   "hasCustomCollisionMask": true,
                   "image": "images\\note2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "images\\key.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -475,7 +536,28 @@
     ]
   },
   "objectsGroups": [],
-  "variables": [],
+  "variables": [
+    {
+      "name": "Key_Found",
+      "type": "boolean",
+      "value": false
+    },
+    {
+      "name": "Safe_Revealed",
+      "type": "boolean",
+      "value": false
+    },
+    {
+      "name": "Wardrobe_Opened",
+      "type": "boolean",
+      "value": false
+    },
+    {
+      "name": "Code_Found",
+      "type": "boolean",
+      "value": false
+    }
+  ],
   "layouts": [
     {
       "__REFERENCE_TO_SPLIT_OBJECT": true,
@@ -488,6 +570,10 @@
     {
       "__REFERENCE_TO_SPLIT_OBJECT": true,
       "referenceTo": "/layouts/room2"
+    },
+    {
+      "__REFERENCE_TO_SPLIT_OBJECT": true,
+      "referenceTo": "/layouts/victory"
     }
   ],
   "externalEvents": [],

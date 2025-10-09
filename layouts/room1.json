@@ -22,7 +22,13 @@
     "windowMask": false
   },
   "objectsGroups": [],
-  "variables": [],
+  "variables": [
+    {
+      "name": "Variable",
+      "type": "number",
+      "value": 0
+    }
+  ],
   "instances": [
     {
       "angle": 0,
@@ -294,16 +300,81 @@
                 "",
                 "\"UI Layer\""
               ]
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "BooleanVariable"
+                  },
+                  "parameters": [
+                    "Key_Found",
+                    "=",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+                  },
+                  "parameters": [
+                    "Text_Messages",
+                    "Text",
+                    "=",
+                    "\"The door's locked, there must be some way to open it.\""
+                  ]
+                }
+              ]
             },
             {
-              "type": {
-                "value": "TextContainerCapability::TextContainerBehavior::SetValue"
-              },
-              "parameters": [
-                "Text_Messages",
-                "Text",
-                "=",
-                "\"The door's locked, there must be some way to open it.\""
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "BooleanVariable"
+                  },
+                  "parameters": [
+                    "Key_Found",
+                    "True",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+                  },
+                  "parameters": [
+                    "Text_Messages",
+                    "Text",
+                    "=",
+                    "\"The key fits in the door! This is my escape!.\""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "Wait"
+                  },
+                  "parameters": [
+                    "3"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "Scene"
+                  },
+                  "parameters": [
+                    "",
+                    "\"Victory\"",
+                    ""
+                  ]
+                }
               ]
             }
           ]
@@ -341,7 +412,7 @@
                 "Text_Messages",
                 "Text",
                 "=",
-                "\"There's something in the bin.\""
+                "\"There's something in the bin - the code reads: 7823 - I'll keep it in mind.\""
               ]
             },
             {
@@ -353,6 +424,16 @@
                 "Animation",
                 "=",
                 "1"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetBooleanVariable"
+              },
+              "parameters": [
+                "Code_Found",
+                "True",
+                ""
               ]
             }
           ]
